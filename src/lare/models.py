@@ -6,7 +6,7 @@ import math
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 from typing import Any
 
 
@@ -80,7 +80,7 @@ class Observation:
             )
         if not isinstance(self.observed_at, datetime) or self.observed_at.tzinfo is None or self.observed_at.utcoffset() is None:
             raise InputValidationError("observed_at must be a datetime with an explicit timezone")
-        object.__setattr__(self, "observed_at", self.observed_at.astimezone(timezone.utc))
+        object.__setattr__(self, "observed_at", self.observed_at.astimezone(UTC))
         object.__setattr__(self, "latitude", _number("latitude", self.latitude, -90.0, 90.0))
         object.__setattr__(self, "longitude", _number("longitude", self.longitude, -180.0, 180.0))
         for name, (minimum, maximum) in _MEASUREMENT_LIMITS.items():
