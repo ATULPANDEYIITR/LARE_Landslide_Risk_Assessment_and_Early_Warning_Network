@@ -14,7 +14,8 @@
 - [x] Run local compile, test, and wheel-build checks; review the reconstructed-worktree diff and scan for secrets.
 - [x] Verify a fresh GitHub Actions checkout can install the package, lint, compile, run the full test suite, and build a wheel on Python 3.11, 3.12, and 3.13.
 - [x] Verify the GitHub Actions run for the published main commit completed successfully.
-- [ ] Validate the Docker image build in GitHub Actions after adding the container-build step.
+- [x] Build the Docker image in GitHub Actions on the Python 3.11, 3.12, and 3.13 matrix.
+- [x] Start the built container in CI and verify its /healthz response.
 - [ ] Create the requested backup/release tag; the available GitHub integration does not expose tag creation.
 - [ ] Deploy only if a pre-existing deployment target and credentials are available; none are configured in this repository.
 

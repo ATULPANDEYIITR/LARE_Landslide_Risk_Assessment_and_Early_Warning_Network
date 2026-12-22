@@ -26,11 +26,11 @@
 - Ruff is not installed in the local execution container; the GitHub Actions Ruff checks are authoritative and passed on Python 3.11, 3.12, and 3.13.
 - The successful Actions run on commit c600e28be99d86655756cf7d01e99debafec4629 completed install, lint, compile, all 31 tests, and wheel build on all matrix versions.
 - GitHub Actions checked out the published repository afresh for every matrix job. The tests and build therefore ran against the pushed repository snapshot.
-- Docker CLI is not installed locally. A Docker build step has now been added to CI so the image can be validated by the hosted runner.
+- Docker CLI is not installed locally. The GitHub Actions runner successfully built the image on all three matrix jobs and started the container on Python 3.12; the /healthz smoke test returned status=ok.
+- The latest Actions run on commit 92fb3f47f2d5e5dfe01c467bbb4c8de8fa5ebab5 passed all jobs on Python 3.11, 3.12, and 3.13, including Ruff, compileall, all 31 tests, wheel packaging, and Docker image build.
 
 ### Pending
 
-- Verify the newly added Docker image build step in GitHub Actions.
 - Create the requested backup/release tag; the connected GitHub integration exposes branch/ref updates but no tag-creation action. The backup-before-agent branch remains the safety checkpoint.
 - Deploy only if a pre-existing deployment target and credentials are available; none are configured, and the HTTP service is intentionally a local prototype with no authentication or TLS.
 - A normal local git clone was not possible because the execution container could not resolve github.com; repository writes used the authenticated GitHub Git Data API with fast-forward and expected-head checks.
