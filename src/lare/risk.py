@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import math
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from types import MappingProxyType
-from typing import Mapping
 
 from . import MODEL_VERSION
 from .models import Assessment, InputValidationError, Observation
-
 
 _DEFAULT_WEIGHTS = {
     "rainfall_1h_mm": 0.15,
@@ -70,10 +69,10 @@ class RiskModelConfig:
         normalized_upper: dict[str, float] = {}
         for name, weight in self.weights.items():
             if isinstance(weight, bool) or not isinstance(weight, (int, float)):
-                raise ValueError(f"weight for {name} must be a finite positive number")
+                raise TypeError(f"weight for {name} must be a finite positive number")
             raw_lower, raw_upper = self.lower_bounds[name], self.upper_bounds[name]
             if isinstance(raw_lower, bool) or isinstance(raw_upper, bool) or not isinstance(raw_lower, (int, float)) or not isinstance(raw_upper, (int, float)):
-                raise ValueError(f"bounds for {name} must be finite numbers")
+                raise TypeError(f"bounds for {name} must be finite numbers")
             try:
                 weight_value = float(weight)
                 lower = float(raw_lower)

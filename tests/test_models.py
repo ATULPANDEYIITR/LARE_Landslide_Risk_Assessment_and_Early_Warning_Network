@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import math
 import unittest
+from datetime import datetime
 
 from lare.models import InputValidationError, Observation
-
 
 VALID = {
     "station_id": "HILL-001",
@@ -64,7 +64,6 @@ class ObservationTests(unittest.TestCase):
             Observation.from_mapping({**VALID, "rainfall_24h_mm": 10**10000})
 
     def test_direct_model_construction_is_also_validated(self) -> None:
-        from datetime import datetime
         with self.assertRaisesRegex(InputValidationError, "latitude"):
             Observation("HILL-001", datetime.fromisoformat("2026-12-22T12:00:00+00:00"), 100, 0)
 

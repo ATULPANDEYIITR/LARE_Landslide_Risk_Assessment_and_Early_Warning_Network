@@ -7,11 +7,11 @@ from .models import Assessment, InputValidationError, Observation
 from .risk import DEFAULT_CONFIG, LandslideRiskEngine, RiskModelConfig
 
 __all__ = [
-    "Assessment",
     "DEFAULT_CONFIG",
+    "MODEL_VERSION",
+    "Assessment",
     "InputValidationError",
     "LandslideRiskEngine",
-    "MODEL_VERSION",
     "Observation",
     "RiskModelConfig",
     "__version__",

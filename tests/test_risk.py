@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from lare.models import InputValidationError
+from lare.models import InputValidationError, Observation
 from lare.risk import DEFAULT_CONFIG, LandslideRiskEngine, RiskModelConfig
-
 
 BASE = {
     "station_id": "HILL-001",
@@ -74,7 +73,6 @@ class RiskEngineTests(unittest.TestCase):
         self.assertEqual(payload["model_version"], "heuristic-0.1.0")
 
     def test_accepts_validated_observation_instance(self) -> None:
-        from lare.models import Observation
         observation = Observation.from_mapping({**BASE, "rainfall_24h_mm": 50, "soil_moisture_pct": 50, "slope_degrees": 25, "susceptibility_index": 0.5})
         self.assertEqual(self.engine.assess(observation).station_id, "HILL-001")
 

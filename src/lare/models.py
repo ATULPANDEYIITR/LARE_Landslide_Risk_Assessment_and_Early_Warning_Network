@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import math
 import re
-from typing import Any, Mapping
+from collections.abc import Mapping
+from dataclasses import dataclass
+from datetime import datetime, UTC
+from typing import Any
 
 
 class InputValidationError(ValueError):
@@ -53,7 +54,7 @@ def _parse_timestamp(value: Any) -> datetime:
         raise InputValidationError("observed_at must be a valid ISO-8601 timestamp") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise InputValidationError("observed_at must include an explicit timezone offset")
-    return parsed.astimezone(timezone.utc)
+    return parsed.astimezone(UTC)
 
 
 @dataclass(frozen=True, slots=True)
@@ -88,7 +89,7 @@ class Observation:
                 object.__setattr__(self, name, _number(name, value, minimum, maximum))
 
     @classmethod
-    def from_mapping(cls, data: Mapping[str, Any]) -> "Observation":
+    def from_mapping(cls, data: Mapping[str, Any]) -> Observation:
         if not isinstance(data, Mapping):
             raise InputValidationError("observation must be a JSON object")
         unknown = set(data) - _ALLOWED_FIELDS

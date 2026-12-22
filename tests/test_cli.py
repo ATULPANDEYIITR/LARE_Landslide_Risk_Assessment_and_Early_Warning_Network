@@ -8,7 +8,6 @@ from unittest.mock import patch
 
 from lare.cli import main
 
-
 OBSERVATION = {
     "station_id": "HILL-CLI",
     "observed_at": "2026-12-22T12:00:00Z",
