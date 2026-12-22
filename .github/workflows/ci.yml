@@ -40,3 +40,20 @@ jobs:
         run: python -m pip wheel --no-deps . --wheel-dir dist
       - name: Build container image
         run: docker build --tag lare:ci .
+      - name: Smoke-test container health endpoint
+        if: matrix.python-version == '3.12'
+        run: |
+          docker run --detach --name lare-ci --publish 8080:8080 lare:ci
+          cleanup() {
+            docker logs lare-ci || true
+            docker rm --force lare-ci >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8080/healthz; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Container did not serve its health endpoint" >&2
+          exit 1
