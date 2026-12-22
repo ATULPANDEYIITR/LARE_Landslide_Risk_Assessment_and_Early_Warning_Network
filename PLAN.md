@@ -12,9 +12,11 @@
 - [x] Add CI for supported Python versions.
 - [x] Document setup, use, configuration, architecture, model assumptions, and troubleshooting.
 - [x] Run local compile, test, and wheel-build checks; review the reconstructed-worktree diff and scan for secrets.
-- [ ] Verify GitHub Actions after publishing.
-- [ ] Verify a fresh GitHub checkout can install, build, test, and run using only the README.
-- [ ] Create a release tag if supported and deploy only if an existing deployment target and credentials are available.
+- [x] Verify a fresh GitHub Actions checkout can install the package, lint, compile, run the full test suite, and build a wheel on Python 3.11, 3.12, and 3.13.
+- [x] Verify the GitHub Actions run for the published main commit completed successfully.
+- [ ] Validate the Docker image build in GitHub Actions after adding the container-build step.
+- [ ] Create the requested backup/release tag; the available GitHub integration does not expose tag creation.
+- [ ] Deploy only if a pre-existing deployment target and credentials are available; none are configured in this repository.
 
 ## Prioritized milestones
 

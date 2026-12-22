@@ -38,3 +38,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build wheel
         run: python -m pip wheel --no-deps . --wheel-dir dist
+      - name: Build container image
+        run: docker build --tag lare:ci .
