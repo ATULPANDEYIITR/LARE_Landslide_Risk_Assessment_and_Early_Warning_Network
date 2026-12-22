@@ -1,10 +1,7 @@
-"""
-LARE_Landslide_Risk_Assessment_and_Early_Warning_Network
-"""
+"""Compatibility entry point; install the package before running."""
 
-def main():
-    print("Project initialized successfully.")
+from lare.cli import main
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
